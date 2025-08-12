@@ -1,0 +1,63 @@
+write a python script that readds a log file system.log and extracts
+ - All lines containing "ERROR"
+ - Groups them by the hour they occurred (based on the timestamp)
+ - Outputs them to a JSON file 'error_summary.json'
+
+ASSUME each log line starts like: '2025-08-06 14:22:11 - ERROR - Message text'
+use 
+re.match(r"(\d{4}-\d{2}-\d{2} \d{2}):\d{2}:\d{2} - ERROR - (.*)", line)
+const match = lines.match(/^(\d{4}-\d{2}-\d{2} \d{2}):\d{2}:\d{2} - ERROR - (.*)$/)
+to find lines with errors
+
+#log parser to read system.log 
+
+import re, json
+from collections import defaultdict
+
+def parse_errors(file_path, output_path="error_summary.json"):
+
+
+
+
+#Example usage
+parse_errors("system.log") 
+
+2025-08-06 14:22:11 - ERROR - Some error type 1
+2025-08-06 14:23:11 - INFO - Some info type
+2025-08-06 14:23:14 - INFO - Info text here
+2025-08-06 14:24:10 - ERROR - Some system error message
+2025-08-06 15:00:10 - ERROR - Some system error message
+
+{
+  "2025-08-06 14": [
+    "Some error type 1",
+    "Some system error message"
+  ],
+  "2025-08-06 15": [
+    "Some system error message"
+  ], 
+}
+
+customers(id, name)
+orders(id, customer_id, amount, created_at)
+
+SELECT 
+	c.name,
+	SUM(o.amount) AS total_spent
+FROM customers AS c
+JOIN orders AS o
+	ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_spent DESC
+LIMIT 3;
+
+
+class Orders 
+	order = model.ForeignKey(
+  	Order,
+    on_delete=models.NULL,
+    related_name='customers'
+  )
+
+  
+  
